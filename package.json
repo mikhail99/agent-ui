@@ -1,0 +1,24 @@
+{
+  "name": "@agent-ui/monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "storybook": "cd packages/core && npm run storybook",
+    "build-storybook": "cd packages/core && npm run build-storybook"
+  },
+  "devDependencies": {
+    "turbo": "^1.11.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4",
+    "@changesets/cli": "^2.27.1"
+  }
+}
+

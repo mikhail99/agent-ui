@@ -1,0 +1,184 @@
+.progress-indicator {
+  background: var(--agent-bg-elevated);
+  border: 1px solid var(--agent-border);
+  border-radius: var(--agent-radius-lg);
+  padding: var(--agent-spacing-lg);
+}
+
+/* Progress Bar */
+.progress-indicator__bar-container {
+  margin-bottom: var(--agent-spacing-lg);
+}
+
+.progress-indicator__bar-track {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  background: var(--agent-bg-secondary);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: var(--agent-spacing-sm);
+}
+
+.progress-indicator__bar-fill {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(90deg, var(--agent-role-worker) 0%, rgba(59, 130, 246, 0.8) 100%);
+  border-radius: 6px;
+  transition: width 0.3s ease-out;
+}
+
+.progress-indicator__bar-fill--completed {
+  background: linear-gradient(90deg, var(--agent-status-active) 0%, rgba(16, 185, 129, 0.8) 100%);
+}
+
+.progress-indicator__bar-fill--error {
+  background: linear-gradient(90deg, var(--agent-status-error) 0%, rgba(239, 68, 68, 0.8) 100%);
+}
+
+.progress-indicator__bar-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: pulse-progress 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.progress-indicator__bar-label {
+  text-align: center;
+  font-size: var(--agent-text-sm);
+  font-weight: var(--agent-font-medium);
+  color: var(--agent-text-secondary);
+}
+
+/* Metrics */
+.progress-indicator__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--agent-spacing-md);
+  margin-bottom: var(--agent-spacing-lg);
+}
+
+.progress-indicator__metric {
+  display: flex;
+  align-items: center;
+  gap: var(--agent-spacing-sm);
+  padding: var(--agent-spacing-sm) var(--agent-spacing-md);
+  background: var(--agent-bg-secondary);
+  border: 1px solid var(--agent-border);
+  border-radius: var(--agent-radius-md);
+}
+
+.progress-indicator__metric-icon {
+  font-size: var(--agent-text-2xl);
+  flex-shrink: 0;
+}
+
+.progress-indicator__metric-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress-indicator__metric-label {
+  font-size: var(--agent-text-xs);
+  color: var(--agent-text-muted);
+  margin-bottom: 2px;
+}
+
+.progress-indicator__metric-value {
+  font-size: var(--agent-text-md);
+  font-weight: var(--agent-font-semibold);
+  color: var(--agent-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-indicator__metric-value--running {
+  color: var(--agent-status-busy);
+}
+
+.progress-indicator__metric-value--completed {
+  color: var(--agent-status-active);
+}
+
+.progress-indicator__metric-value--error {
+  color: var(--agent-status-error);
+}
+
+.progress-indicator__metric-value--pending {
+  color: var(--agent-text-muted);
+}
+
+/* Stage Details */
+.progress-indicator__stage-details {
+  display: flex;
+  align-items: center;
+  gap: var(--agent-spacing-md);
+  padding: var(--agent-spacing-md);
+  background: linear-gradient(135deg, var(--agent-bg-secondary) 0%, var(--agent-bg-elevated) 100%);
+  border: 1px solid var(--agent-role-worker);
+  border-radius: var(--agent-radius-md);
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.progress-indicator__stage-icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.progress-indicator__stage-text {
+  flex: 1;
+}
+
+.progress-indicator__stage-name {
+  font-size: var(--agent-text-md);
+  font-weight: var(--agent-font-semibold);
+  color: var(--agent-text-primary);
+  margin-bottom: 2px;
+}
+
+.progress-indicator__stage-description {
+  font-size: var(--agent-text-sm);
+  color: var(--agent-text-muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .progress-indicator__metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+

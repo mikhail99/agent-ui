@@ -1,0 +1,149 @@
+.agent-card {
+  background: var(--agent-bg-elevated);
+  border: 1px solid var(--agent-border);
+  border-radius: var(--agent-radius-lg);
+  padding: var(--agent-spacing-md);
+  transition: all var(--agent-transition-base);
+}
+
+.agent-card--clickable {
+  cursor: pointer;
+}
+
+.agent-card--clickable:hover {
+  box-shadow: var(--agent-shadow-md);
+  transform: translateY(-2px);
+}
+
+.agent-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--agent-spacing-sm);
+}
+
+.agent-card__status-indicator {
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.agent-card__status-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--agent-radius-full);
+  border: 2px solid var(--agent-bg-elevated);
+}
+
+.agent-card--status-idle .agent-card__status-dot {
+  background-color: var(--agent-status-idle);
+}
+
+.agent-card--status-active .agent-card__status-dot {
+  background-color: var(--agent-status-active);
+}
+
+.agent-card--status-busy .agent-card__status-dot {
+  background-color: var(--agent-status-busy);
+}
+
+.agent-card--status-error .agent-card__status-dot {
+  background-color: var(--agent-status-error);
+}
+
+.agent-card--status-offline .agent-card__status-dot {
+  background-color: var(--agent-status-offline);
+}
+
+.agent-card__status-dot--pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.agent-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.agent-card__name {
+  margin: 0;
+  font-size: var(--agent-text-lg);
+  font-weight: var(--agent-font-semibold);
+  color: var(--agent-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-card__role {
+  display: inline-block;
+  margin-top: var(--agent-spacing-xs);
+  font-size: var(--agent-text-sm);
+  color: var(--agent-text-secondary);
+  padding: 2px 8px;
+  border-radius: var(--agent-radius-sm);
+  background-color: var(--agent-bg-secondary);
+}
+
+.agent-card__role[data-role="orchestrator"] {
+  color: var(--agent-role-orchestrator);
+  background-color: color-mix(in srgb, var(--agent-role-orchestrator) 10%, transparent);
+}
+
+.agent-card__role[data-role="worker"] {
+  color: var(--agent-role-worker);
+  background-color: color-mix(in srgb, var(--agent-role-worker) 10%, transparent);
+}
+
+.agent-card__role[data-role="monitor"] {
+  color: var(--agent-role-monitor);
+  background-color: color-mix(in srgb, var(--agent-role-monitor) 10%, transparent);
+}
+
+.agent-card__actions {
+  flex-shrink: 0;
+}
+
+.agent-card__capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--agent-spacing-xs);
+  margin-top: var(--agent-spacing-md);
+}
+
+.agent-card__capability-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: var(--agent-text-xs);
+  color: var(--agent-text-secondary);
+  background-color: var(--agent-bg-secondary);
+  border-radius: var(--agent-radius-sm);
+  border: 1px solid var(--agent-border);
+}
+
+.agent-card__footer {
+  margin-top: var(--agent-spacing-md);
+  padding-top: var(--agent-spacing-sm);
+  border-top: 1px solid var(--agent-border);
+}
+
+.agent-card__last-seen {
+  font-size: var(--agent-text-xs);
+  color: var(--agent-text-muted);
+}
+
+/* Variant styles */
+.agent-card--minimal {
+  padding: var(--agent-spacing-sm);
+}
+
+.agent-card--minimal .agent-card__name {
+  font-size: var(--agent-text-md);
+}
+
+.agent-card--compact {
+  padding: var(--agent-spacing-sm) var(--agent-spacing-md);
+}
+
+.agent-card--compact .agent-card__name {
+  font-size: var(--agent-text-md);
+}
+

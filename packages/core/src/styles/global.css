@@ -1,0 +1,83 @@
+/* Global styles and animations for agent-ui */
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Base reset for components */
+.agent-ui-root * {
+  box-sizing: border-box;
+}
+
+.agent-ui-root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessibility utilities */
+.agent-ui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus visible styles */
+.agent-ui-root :focus-visible {
+  outline: 2px solid var(--agent-role-worker);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+.agent-ui-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.agent-ui-scrollbar::-webkit-scrollbar-track {
+  background: var(--agent-bg-secondary);
+  border-radius: var(--agent-radius-sm);
+}
+
+.agent-ui-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--agent-text-muted);
+  border-radius: var(--agent-radius-sm);
+}
+
+.agent-ui-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--agent-text-secondary);
+}
+

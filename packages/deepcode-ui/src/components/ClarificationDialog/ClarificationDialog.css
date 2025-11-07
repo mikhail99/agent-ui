@@ -1,0 +1,163 @@
+.clarification-dialog {
+  background: var(--agent-bg-elevated);
+  border: 2px solid var(--agent-role-worker);
+  border-radius: var(--agent-radius-lg);
+  padding: var(--agent-spacing-xl);
+  box-shadow: var(--agent-shadow-lg);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.clarification-dialog__header {
+  margin-bottom: var(--agent-spacing-lg);
+}
+
+.clarification-dialog__title {
+  margin: 0 0 var(--agent-spacing-sm) 0;
+  font-size: var(--agent-text-xl);
+  font-weight: var(--agent-font-bold);
+  color: var(--agent-text-primary);
+}
+
+.clarification-dialog__subtitle {
+  margin: 0;
+  font-size: var(--agent-text-md);
+  color: var(--agent-text-secondary);
+}
+
+.clarification-dialog__questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--agent-spacing-lg);
+  margin-bottom: var(--agent-spacing-xl);
+}
+
+.clarification-dialog__question {
+  padding: var(--agent-spacing-lg);
+  background: var(--agent-bg-secondary);
+  border: 1px solid var(--agent-border);
+  border-radius: var(--agent-radius-md);
+}
+
+.clarification-dialog__question-header {
+  margin-bottom: var(--agent-spacing-sm);
+}
+
+.clarification-dialog__question-number {
+  font-size: var(--agent-text-sm);
+  font-weight: var(--agent-font-semibold);
+  color: var(--agent-role-worker);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.clarification-dialog__required {
+  color: var(--agent-status-error);
+  margin-left: 4px;
+}
+
+.clarification-dialog__question-text {
+  font-size: var(--agent-text-md);
+  font-weight: var(--agent-font-medium);
+  color: var(--agent-text-primary);
+  margin-bottom: var(--agent-spacing-md);
+  line-height: 1.5;
+}
+
+.clarification-dialog__question-context {
+  font-size: var(--agent-text-sm);
+  color: var(--agent-text-muted);
+  padding: var(--agent-spacing-sm);
+  background: rgba(59, 130, 246, 0.1);
+  border-left: 3px solid var(--agent-role-worker);
+  border-radius: var(--agent-radius-sm);
+  margin-bottom: var(--agent-spacing-md);
+}
+
+.clarification-dialog__answer-input {
+  width: 100%;
+  padding: var(--agent-spacing-md);
+  border: 2px solid var(--agent-border);
+  border-radius: var(--agent-radius-md);
+  background: var(--agent-bg-primary);
+  color: var(--agent-text-primary);
+  font-size: var(--agent-text-sm);
+  font-family: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color var(--agent-transition-base);
+}
+
+.clarification-dialog__answer-input:focus {
+  outline: none;
+  border-color: var(--agent-role-worker);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.clarification-dialog__answer-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.clarification-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--agent-spacing-sm);
+  margin-bottom: var(--agent-spacing-md);
+}
+
+.clarification-dialog__button {
+  padding: var(--agent-spacing-sm) var(--agent-spacing-xl);
+  border: none;
+  border-radius: var(--agent-radius-md);
+  font-size: var(--agent-text-md);
+  font-weight: var(--agent-font-semibold);
+  cursor: pointer;
+  transition: all var(--agent-transition-base);
+}
+
+.clarification-dialog__button--primary {
+  background: linear-gradient(135deg, var(--agent-role-worker) 0%, rgba(59, 130, 246, 0.8) 100%);
+  color: white;
+}
+
+.clarification-dialog__button--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--agent-shadow-md);
+}
+
+.clarification-dialog__button--secondary {
+  background: var(--agent-bg-primary);
+  color: var(--agent-text-secondary);
+  border: 1px solid var(--agent-border);
+}
+
+.clarification-dialog__button--secondary:hover:not(:disabled) {
+  background: var(--agent-bg-elevated);
+  border-color: var(--agent-role-worker);
+}
+
+.clarification-dialog__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.clarification-dialog__hint {
+  padding: var(--agent-spacing-sm);
+  text-align: center;
+  font-size: var(--agent-text-sm);
+  color: var(--agent-text-muted);
+  font-style: italic;
+}
+

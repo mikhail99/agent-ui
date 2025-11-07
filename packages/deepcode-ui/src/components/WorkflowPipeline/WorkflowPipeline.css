@@ -1,0 +1,163 @@
+.workflow-pipeline {
+  width: 100%;
+  padding: var(--agent-spacing-lg) 0;
+  overflow-x: auto;
+}
+
+.workflow-pipeline__stages {
+  display: flex;
+  align-items: center;
+  gap: var(--agent-spacing-xs);
+  min-width: min-content;
+  padding: 0 var(--agent-spacing-md);
+}
+
+.workflow-pipeline__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--agent-spacing-md);
+  border-radius: var(--agent-radius-lg);
+  background: var(--agent-bg-elevated);
+  border: 2px solid var(--agent-border);
+  min-width: 120px;
+  min-height: 100px;
+  transition: all var(--agent-transition-base);
+}
+
+.workflow-pipeline__stage--pending {
+  opacity: 0.6;
+}
+
+.workflow-pipeline__stage--active {
+  border-color: var(--agent-status-busy);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+  background: linear-gradient(135deg, var(--agent-bg-elevated) 0%, rgba(245, 158, 11, 0.1) 100%);
+}
+
+.workflow-pipeline__stage--completed {
+  border-color: var(--agent-status-active);
+  background: linear-gradient(135deg, var(--agent-bg-elevated) 0%, rgba(16, 185, 129, 0.1) 100%);
+}
+
+.workflow-pipeline__stage--error {
+  border-color: var(--agent-status-error);
+  background: linear-gradient(135deg, var(--agent-bg-elevated) 0%, rgba(239, 68, 68, 0.1) 100%);
+}
+
+.workflow-pipeline__stage-icon {
+  font-size: 2rem;
+  margin-bottom: var(--agent-spacing-sm);
+}
+
+.workflow-pipeline__stage-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.workflow-pipeline__stage-name {
+  font-size: var(--agent-text-sm);
+  font-weight: var(--agent-font-semibold);
+  color: var(--agent-text-primary);
+  margin-bottom: 2px;
+}
+
+.workflow-pipeline__stage-description {
+  font-size: var(--agent-text-xs);
+  color: var(--agent-text-muted);
+  line-height: 1.2;
+}
+
+.workflow-pipeline__stage-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--agent-radius-lg);
+  border: 2px solid var(--agent-status-busy);
+  animation: pulse-border 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+.workflow-pipeline__connector {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workflow-pipeline__connector-line {
+  width: 100%;
+  height: 2px;
+  background: var(--agent-border);
+  transition: background var(--agent-transition-base);
+}
+
+.workflow-pipeline__connector--completed .workflow-pipeline__connector-line {
+  background: var(--agent-status-active);
+}
+
+.workflow-pipeline__connector-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--agent-status-busy);
+  animation: move-particle 1.5s ease-in-out infinite;
+}
+
+@keyframes move-particle {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .workflow-pipeline__stages {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .workflow-pipeline__stage {
+    min-width: 100px;
+    min-height: 80px;
+    padding: var(--agent-spacing-sm);
+  }
+
+  .workflow-pipeline__stage-icon {
+    font-size: 1.5rem;
+  }
+
+  .workflow-pipeline__connector {
+    display: none;
+  }
+}
+
