@@ -1,6 +1,6 @@
-# @agent-ui/deepcode-ui
+# @agent-ui/deepworkflow-ui
 
-DeepCode UI components for building paper-to-code applications using the Agent UI library.
+DeepWorkflow UI components for orchestrating multi-stage research workflows using the Agent UI library.
 
 ## Features
 
@@ -14,7 +14,7 @@ DeepCode UI components for building paper-to-code applications using the Agent U
 ## Installation
 
 ```bash
-npm install @agent-ui/deepcode-ui @agent-ui/core
+npm install @agent-ui/deepworkflow-ui @agent-ui/core
 ```
 
 ## Quick Start
@@ -30,7 +30,7 @@ import {
   useWorkflow,
   WORKFLOW_STAGES,
   type WorkflowConfig,
-} from '@agent-ui/deepcode-ui';
+} from '@agent-ui/deepworkflow-ui';
 import '@agent-ui/core/styles.css';
 
 const queryClient = new QueryClient();

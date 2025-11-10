@@ -6,14 +6,14 @@ Successfully created a **complete React implementation** of the DeepCode Streaml
 
 ---
 
-## 📦 New Package: `@agent-ui/deepcode-ui`
+## 📦 New Package: `@agent-ui/deepworkflow-ui`
 
 ### Location
-`/Users/mikhail/Documents/Papers/EVSSimultor/agent-ui/packages/deepcode-ui/`
+`/Users/mikhail/Documents/Papers/EVSSimultor/agent-ui/packages/deepworkflow-ui/`
 
 ### Structure
 ```
-packages/deepcode-ui/
+packages/deepworkflow-ui/
 ├── src/
 │   ├── components/
 │   │   ├── WorkflowPipeline/       # Visual workflow pipeline
@@ -264,7 +264,7 @@ import { WebSocketProvider } from '@agent-ui/core';
    - Integration instructions
    - Component documentation
 
-2. **packages/deepcode-ui/README.md**
+2. **packages/deepworkflow-ui/README.md**
    - Quick start guide
    - Component API reference
    - Usage examples
@@ -280,7 +280,7 @@ import { WebSocketProvider } from '@agent-ui/core';
 
 ## ✅ All TODOs Completed
 
-1. ✅ Create DeepCode-UI package with workflow types and pipeline component
+1. ✅ Create DeepWorkflow UI package with workflow types and pipeline component
 2. ✅ Build ResultsDisplay component for showing analysis and code output
 3. ✅ Create ControlPanel component for sidebar settings
 4. ✅ Build ProgressIndicator component with metrics
@@ -309,11 +309,11 @@ npm run dev
 
 ### Use in Your Project
 ```bash
-npm install @agent-ui/deepcode-ui @agent-ui/core
+npm install @agent-ui/deepworkflow-ui @agent-ui/core
 ```
 
 ```tsx
-import { PaperInput, WorkflowPipeline, useWorkflow } from '@agent-ui/deepcode-ui';
+import { PaperInput, WorkflowPipeline, useWorkflow } from '@agent-ui/deepworkflow-ui';
 import '@agent-ui/core/styles.css';
 
 // Your app code here
@@ -360,7 +360,7 @@ import '@agent-ui/core/styles.css';
 
 ### New Files (59 total)
 ```
-packages/deepcode-ui/
+packages/deepworkflow-ui/
   - package.json
   - tsconfig.json
   - tsup.config.ts

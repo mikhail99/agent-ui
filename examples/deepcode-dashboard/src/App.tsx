@@ -13,7 +13,7 @@ import {
   type PaperInput as PaperInputType,
   type WorkflowConfig,
   type WorkflowStage,
-} from '@agent-ui/deepcode-ui';
+} from '@agent-ui/deepworkflow-ui';
 import './App.css';
 
 function App() {

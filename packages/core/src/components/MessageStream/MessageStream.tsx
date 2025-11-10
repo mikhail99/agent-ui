@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react';
 import { FixedSizeList as List } from 'react-window';
 import { clsx } from 'clsx';
 import type { Message } from '../../types/message';
@@ -17,11 +17,14 @@ export interface MessageStreamProps {
   itemSize?: number;
   renderMessage?: (message: Message) => React.ReactNode;
   className?: string;
+  enableSearch?: boolean;
+  enableKeyboardShortcuts?: boolean;
 }
 
 const DefaultMessageRenderer: React.FC<{ message: Message; agents?: Agent[] }> = ({ message, agents }) => {
   const agent = agents?.find(a => a.id === message.from);
   const timestamp = new Date(message.timestamp).toLocaleTimeString();
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const getMessageTypeColor = (type: Message['type']): string => {
     switch (type) {
@@ -32,6 +35,15 @@ const DefaultMessageRenderer: React.FC<{ message: Message; agents?: Agent[] }> =
       default: return 'var(--agent-text-secondary)';
     }
   };
+
+  const payloadString = useMemo(() => {
+    if (typeof message.payload === 'object') {
+      return JSON.stringify(message.payload, null, 2);
+    }
+    return String(message.payload);
+  }, [message.payload]);
+
+  const isLargePayload = payloadString.length > 300;
 
   return (
     <div className="message-item">
@@ -52,11 +64,35 @@ const DefaultMessageRenderer: React.FC<{ message: Message; agents?: Agent[] }> =
       </div>
       <div className="message-item__content">
         {typeof message.payload === 'object' ? (
-          <pre className="message-item__payload">
-            {JSON.stringify(message.payload, null, 2)}
-          </pre>
+          <div className="message-item__payload-container">
+            <pre className={clsx('message-item__payload', {
+              'message-item__payload--collapsed': isLargePayload && !isExpanded
+            })}>
+              {isLargePayload && !isExpanded 
+                ? payloadString.slice(0, 300) + '...'
+                : payloadString
+              }
+            </pre>
+            {isLargePayload && (
+              <button
+                className="message-item__expand-button"
+                onClick={() => setIsExpanded(!isExpanded)}
+                aria-expanded={isExpanded}
+              >
+                {isExpanded ? 'Show less' : 'Show more'}
+              </button>
+            )}
+            <button
+              className="message-item__copy-button"
+              onClick={() => navigator.clipboard.writeText(payloadString)}
+              title="Copy to clipboard"
+              aria-label="Copy payload to clipboard"
+            >
+              📋
+            </button>
+          </div>
         ) : (
-          <p>{String(message.payload)}</p>
+          <p>{payloadString}</p>
         )}
       </div>
     </div>
@@ -72,22 +108,58 @@ export const MessageStream: React.FC<MessageStreamProps> = ({
   itemSize = 120,
   renderMessage,
   className,
+  enableSearch = true,
+  enableKeyboardShortcuts = true,
 }) => {
   const listRef = useRef<List>(null);
   const [autoScroll, setAutoScroll] = useState(true);
   const [containerWidth, setContainerWidth] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [newMessageCount, setNewMessageCount] = useState(0);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const prevMessageCountRef = useRef(messages.length);
 
-  // Filter messages
-  const filteredMessages = messages.filter(msg => {
-    if (filters?.types && !filters.types.includes(msg.type)) {
-      return false;
+  // Memoized filtered messages
+  const filteredMessages = useMemo(() => {
+    return messages.filter(msg => {
+      if (filters?.types && !filters.types.includes(msg.type)) {
+        return false;
+      }
+      if (filters?.agents && !filters.agents.includes(msg.from)) {
+        return false;
+      }
+      // Search filter
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        const payloadStr = typeof msg.payload === 'object' 
+          ? JSON.stringify(msg.payload).toLowerCase()
+          : String(msg.payload).toLowerCase();
+        const agent = agents?.find(a => a.id === msg.from);
+        const agentName = agent?.name.toLowerCase() || '';
+        
+        if (!payloadStr.includes(query) && 
+            !msg.type.toLowerCase().includes(query) &&
+            !msg.from.toLowerCase().includes(query) &&
+            !agentName.includes(query)) {
+          return false;
+        }
+      }
+      return true;
+    });
+  }, [messages, filters, searchQuery, agents]);
+
+  // Track new messages for screen reader announcements
+  useEffect(() => {
+    const newCount = messages.length - prevMessageCountRef.current;
+    if (newCount > 0) {
+      setNewMessageCount(newCount);
+      // Clear announcement after 3 seconds
+      const timeout = setTimeout(() => setNewMessageCount(0), 3000);
+      prevMessageCountRef.current = messages.length;
+      return () => clearTimeout(timeout);
     }
-    if (filters?.agents && !filters.agents.includes(msg.from)) {
-      return false;
-    }
-    return true;
-  });
+  }, [messages.length]);
 
   // Auto-scroll to bottom on new messages
   useEffect(() => {
@@ -95,6 +167,31 @@ export const MessageStream: React.FC<MessageStreamProps> = ({
       listRef.current.scrollToItem(filteredMessages.length - 1, 'end');
     }
   }, [filteredMessages.length, autoScroll]);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    if (!enableKeyboardShortcuts) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Ctrl/Cmd + F to focus search
+      if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+      // Escape to clear search
+      if (e.key === 'Escape' && searchQuery) {
+        setSearchQuery('');
+        searchInputRef.current?.blur();
+      }
+      // End key to jump to latest
+      if (e.key === 'End') {
+        scrollToBottom();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [enableKeyboardShortcuts, searchQuery]);
 
   // Handle scroll events to detect if user scrolled up
   const handleScroll = useCallback(({ scrollOffset, scrollUpdateWasRequested }: any) => {
@@ -146,13 +243,45 @@ export const MessageStream: React.FC<MessageStreamProps> = ({
     <div 
       ref={containerRef}
       className={clsx('message-stream', className)}
-      role="log"
-      aria-live="polite"
-      aria-label="Message stream"
     >
+      {/* Screen reader announcements for new messages */}
+      <div 
+        role="status" 
+        aria-live="polite" 
+        aria-atomic="true"
+        className="message-stream__sr-only"
+      >
+        {newMessageCount > 0 && (
+          `${newMessageCount} new message${newMessageCount > 1 ? 's' : ''} received`
+        )}
+      </div>
+
+      {enableSearch && (
+        <div className="message-stream__search">
+          <input
+            ref={searchInputRef}
+            type="text"
+            className="message-stream__search-input"
+            placeholder="Search messages (Ctrl/Cmd+F)..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Search messages"
+          />
+          {searchQuery && (
+            <button
+              className="message-stream__search-clear"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+            >
+              ✕
+            </button>
+          )}
+        </div>
+      )}
+
       {filteredMessages.length === 0 ? (
         <div className="message-stream__empty">
-          <p>No messages yet</p>
+          <p>{searchQuery ? 'No messages match your search' : 'No messages yet'}</p>
         </div>
       ) : (
         <>

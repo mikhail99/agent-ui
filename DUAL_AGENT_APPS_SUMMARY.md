@@ -70,7 +70,7 @@ I've successfully created **two separate multi-agent dashboard applications** th
 
 ## 🎯 Shared Component Library
 
-Both applications use the **same components** from `@agent-ui/deepcode-ui`:
+Both applications use the **same components** from `@agent-ui/deepworkflow-ui`:
 
 ### Shared Components:
 - ✅ **WorkflowPipeline** - Visual pipeline display (works with any stage set)
@@ -96,7 +96,7 @@ Both applications use the **same components** from `@agent-ui/deepcode-ui`:
 agent-ui/
 ├── packages/
 │   ├── core/                     # Base UI library
-│   └── deepcode-ui/              # Shared component library
+│   └── deepworkflow-ui/          # Shared component library
 │       ├── src/
 │       │   ├── components/       # Reusable components
 │       │   │   ├── WorkflowPipeline/
@@ -188,7 +188,7 @@ These two applications serve as **templates** for future multi-agent systems. He
 
 ### Step 1: Define Your Workflow
 ```typescript
-// Add to packages/deepcode-ui/src/types/
+// Add to packages/deepworkflow-ui/src/types/
 
 export const YOUR_APP_STAGES: StageInfo[] = [
   { id: 'stage1', name: 'Stage 1', icon: '🎯', description: '...' },
@@ -199,7 +199,7 @@ export const YOUR_APP_STAGES: StageInfo[] = [
 
 ### Step 2: Create Hook (Optional)
 ```typescript
-// Add to packages/deepcode-ui/src/hooks/
+// Add to packages/deepworkflow-ui/src/hooks/
 
 export const useYourAppWorkflow = (options) => {
   // Similar to useWorkflow or useDenarioWorkflow
@@ -305,7 +305,7 @@ cp -r examples/deepcode-dashboard examples/your-app-dashboard
 
 You now have:
 1. ✅ **Two complete multi-agent applications**
-2. ✅ **Shared component library** (`@agent-ui/deepcode-ui`)
+2. ✅ **Shared component library** (`@agent-ui/deepworkflow-ui`)
 3. ✅ **Reusable templates** for future apps
 4. ✅ **Mock backend servers** for testing
 5. ✅ **Full type safety** with TypeScript
@@ -328,7 +328,7 @@ Both apps are **running and fully functional**, ready to be connected to real ba
 
 ### Repository Structure:
 - `/packages/core` - Base UI library
-- `/packages/deepcode-ui` - Shared components
+- `/packages/deepworkflow-ui` - Shared components
 - `/examples/deepcode-dashboard` - App 1
 - `/examples/denario-dashboard` - App 2
 

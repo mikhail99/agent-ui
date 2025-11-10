@@ -12,7 +12,7 @@ import {
   type DenarioStage,
   type DenarioWorkflowState,
   type ClarificationResponse,
-} from '@agent-ui/deepcode-ui';
+} from '@agent-ui/deepworkflow-ui';
 import './App.css';
 
 function App() {

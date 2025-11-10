@@ -24,13 +24,13 @@ export default defineConfig({
         replacement: path.resolve(__dirname, '../../packages/core/src/index.ts'),
       },
       {
-        find: '@agent-ui/deepcode-ui',
-        replacement: path.resolve(__dirname, '../../packages/deepcode-ui/src/index.ts'),
+        find: '@agent-ui/deepworkflow-ui',
+        replacement: path.resolve(__dirname, '../../packages/deepworkflow-ui/src/index.ts'),
       },
     ],
   },
   optimizeDeps: {
-    exclude: ['@agent-ui/core', '@agent-ui/deepcode-ui'],
+    exclude: ['@agent-ui/core', '@agent-ui/deepworkflow-ui'],
   },
 });
 

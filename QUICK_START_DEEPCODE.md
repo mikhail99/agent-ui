@@ -208,7 +208,7 @@ const { workflow, result, startWorkflow } = useWorkflow({
 
 ### Customize Components
 ```tsx
-import { PaperInput } from '@agent-ui/deepcode-ui';
+import { PaperInput } from '@agent-ui/deepworkflow-ui';
 
 <PaperInput
   onSubmit={handleSubmit}
@@ -230,7 +230,7 @@ import { PaperInput } from '@agent-ui/deepcode-ui';
 
 - **Full Guide**: `DEEPCODE_UI_GUIDE.md`
 - **Implementation Details**: `DEEPCODE_IMPLEMENTATION_SUMMARY.md`
-- **Component API**: `packages/deepcode-ui/README.md`
+- **Component API**: `packages/deepworkflow-ui/README.md`
 - **Architecture**: `ARCHITECTURE.md`
 
 ---
@@ -265,7 +265,7 @@ npm install
 
 **Build Errors**
 ```bash
-cd packages/deepcode-ui
+cd packages/deepworkflow-ui
 npm run build
 ```
 

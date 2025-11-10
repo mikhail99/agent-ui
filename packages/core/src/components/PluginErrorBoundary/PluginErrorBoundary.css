@@ -1,0 +1,59 @@
+.plugin-error-boundary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--agent-spacing-xl);
+  background: var(--agent-bg-secondary);
+  border: 2px dashed var(--agent-status-error);
+  border-radius: var(--agent-border-radius-md);
+  text-align: center;
+  min-height: 200px;
+}
+
+.plugin-error-boundary__icon {
+  font-size: 48px;
+  margin-bottom: var(--agent-spacing-md);
+  opacity: 0.8;
+}
+
+.plugin-error-boundary__content {
+  max-width: 400px;
+}
+
+.plugin-error-boundary__title {
+  margin: 0 0 var(--agent-spacing-sm) 0;
+  color: var(--agent-status-error);
+  font-size: var(--agent-font-size-lg);
+  font-weight: 600;
+}
+
+.plugin-error-boundary__message {
+  margin: 0 0 var(--agent-spacing-md) 0;
+  color: var(--agent-text-secondary);
+  font-size: var(--agent-font-size-sm);
+  word-wrap: break-word;
+}
+
+.plugin-error-boundary__button {
+  padding: var(--agent-spacing-xs) var(--agent-spacing-md);
+  background: var(--agent-bg-primary);
+  border: 1px solid var(--agent-border-primary);
+  border-radius: var(--agent-border-radius-md);
+  color: var(--agent-text-primary);
+  font-size: var(--agent-font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--agent-transition-base);
+}
+
+.plugin-error-boundary__button:hover {
+  background: var(--agent-bg-elevated);
+  border-color: var(--agent-role-worker);
+}
+
+.plugin-error-boundary__button:focus-visible {
+  outline: 2px solid var(--agent-role-worker);
+  outline-offset: 2px;
+}
+

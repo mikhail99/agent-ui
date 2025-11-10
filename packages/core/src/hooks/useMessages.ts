@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 import type { Message } from '../types/message';
 import { parseMessage } from '../types/message';
 import { useWebSocket } from '../providers/WebSocketProvider';
@@ -16,6 +16,18 @@ export interface UseMessagesOptions {
 }
 
 /**
+ * Serialize filters to create stable query key
+ */
+const serializeFilters = (filters?: UseMessagesOptions['filters']): string => {
+  if (!filters) return 'all';
+  const parts: string[] = [];
+  if (filters.types?.length) parts.push(`types:${filters.types.sort().join(',')}`);
+  if (filters.from) parts.push(`from:${filters.from}`);
+  if (filters.to) parts.push(`to:${filters.to}`);
+  return parts.length > 0 ? parts.join('|') : 'all';
+};
+
+/**
  * Hook for managing message streams with batching and backpressure
  */
 export const useMessages = ({
@@ -28,7 +40,12 @@ export const useMessages = ({
   const { subscribe, isConnected } = useWebSocket();
   const [messageCount, setMessageCount] = useState(0);
   
-  const queryKey = ['messages', agentId, filters];
+  // Stable query key with serialized filters
+  const filterKey = useMemo(() => serializeFilters(filters), [filters]);
+  const queryKey = useMemo(() => ['messages', agentId ?? 'all', filterKey], [agentId, filterKey]);
+  
+  // Deduplication cache (LRU set of recent message IDs)
+  const seenIdsRef = useRef(new Set<string>());
 
   // Fetch initial messages from API
   const query = useQuery({
@@ -77,8 +94,22 @@ export const useMessages = ({
         return;
       }
 
-      // Add message to cache with eviction
+      // Deduplicate and add message to cache
       queryClient.setQueryData<Message[]>(queryKey, (prev = []) => {
+        // Skip if already seen (deduplication)
+        if (seenIdsRef.current.has(message.id)) {
+          return prev;
+        }
+        
+        // Add to seen set
+        seenIdsRef.current.add(message.id);
+        
+        // LRU eviction: if seen set gets too large, clear oldest half
+        if (seenIdsRef.current.size > maxMessages * 2) {
+          const idsArray = Array.from(seenIdsRef.current);
+          seenIdsRef.current = new Set(idsArray.slice(-maxMessages));
+        }
+        
         const newMessages = [...prev, message];
         
         // Evict oldest messages if over limit
@@ -117,8 +148,19 @@ export const useSendMessage = () => {
       return message;
     },
     onSuccess: (message) => {
-      // Optimistically add to cache
-      queryClient.setQueryData<Message[]>(['messages'], (prev = []) => {
+      // Invalidate all message queries to pick up the new message
+      // This ensures all filtered views get updated
+      queryClient.invalidateQueries({ 
+        queryKey: ['messages'],
+        exact: false 
+      });
+      
+      // Also optimistically add to the 'all' cache for immediate feedback
+      queryClient.setQueryData<Message[]>(['messages', 'all', 'all'], (prev = []) => {
+        // Deduplicate by id
+        if (prev.some(m => m.id === message.id)) {
+          return prev;
+        }
         return [...prev, message];
       });
     },

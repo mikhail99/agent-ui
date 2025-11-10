@@ -14,11 +14,23 @@ export interface WebSocketConfig {
   onError?: (error: Event) => void;
 }
 
+export interface WebSocketStats {
+  isConnected: boolean;
+  reconnectAttempts: number;
+  messagesSent: number;
+  messagesReceived: number;
+  messagesDropped: number;
+  bufferUsage: number;
+  lastPongTimestamp: number | null;
+  averageLatency: number;
+}
+
 interface WebSocketContextValue {
   isConnected: boolean;
   send: (message: Message) => void;
   subscribe: (handler: (message: Message) => void) => () => void;
   close: () => void;
+  stats: WebSocketStats;
 }
 
 const WebSocketContext = createContext<WebSocketContextValue | null>(null);
@@ -29,6 +41,14 @@ export const useWebSocket = () => {
     throw new Error('useWebSocket must be used within WebSocketProvider');
   }
   return context;
+};
+
+/**
+ * Hook to access WebSocket connection statistics
+ */
+export const useWebSocketStats = (): WebSocketStats => {
+  const { stats } = useWebSocket();
+  return stats;
 };
 
 interface WebSocketProviderProps {
@@ -46,6 +66,14 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ config, ch
   const subscribersRef = useRef<Set<(message: Message) => void>>(new Set());
   const messageBufferRef = useRef<Message[]>([]);
   const isMountedRef = useRef(true);
+  
+  // Stats tracking
+  const messagesSentRef = useRef(0);
+  const messagesReceivedRef = useRef(0);
+  const messagesDroppedRef = useRef(0);
+  const lastPongRef = useRef<number | null>(null);
+  const latencySamplesRef = useRef<number[]>([]);
+  const pingTimestampRef = useRef<number | null>(null);
 
   const {
     url,
@@ -88,6 +116,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ config, ch
 
     heartbeatIntervalRef.current = setInterval(() => {
       if (wsRef.current?.readyState === WebSocket.OPEN) {
+        pingTimestampRef.current = Date.now();
         wsRef.current.send(JSON.stringify({ type: 'ping' }));
       }
     }, heartbeatInterval);
@@ -115,16 +144,31 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ config, ch
           const data = JSON.parse(event.data);
           
           // Handle pong responses
-          if (data.type === 'pong') return;
+          if (data.type === 'pong') {
+            lastPongRef.current = Date.now();
+            // Calculate latency
+            if (pingTimestampRef.current) {
+              const latency = Date.now() - pingTimestampRef.current;
+              latencySamplesRef.current.push(latency);
+              // Keep only last 10 samples for rolling average
+              if (latencySamplesRef.current.length > 10) {
+                latencySamplesRef.current.shift();
+              }
+              pingTimestampRef.current = null;
+            }
+            return;
+          }
 
           // Parse and validate message
           const message = parseMessage(data);
+          messagesReceivedRef.current += 1;
 
           // Add to buffer with backpressure control
           if (messageBufferRef.current.length < maxBufferSize) {
             messageBufferRef.current.push(message);
             scheduleFlush();
           } else {
+            messagesDroppedRef.current += 1;
             console.warn('Message buffer full, dropping message', message.id);
           }
         } catch (error) {
@@ -179,6 +223,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ config, ch
   const send = useCallback((message: Message) => {
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify(message));
+      messagesSentRef.current += 1;
     } else {
       console.warn('WebSocket is not connected, cannot send message');
     }
@@ -215,11 +260,25 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ config, ch
     return close;
   }, [connect, close]);
 
+  const stats: WebSocketStats = {
+    isConnected,
+    reconnectAttempts: reconnectAttemptsRef.current,
+    messagesSent: messagesSentRef.current,
+    messagesReceived: messagesReceivedRef.current,
+    messagesDropped: messagesDroppedRef.current,
+    bufferUsage: messageBufferRef.current.length,
+    lastPongTimestamp: lastPongRef.current,
+    averageLatency: latencySamplesRef.current.length > 0
+      ? latencySamplesRef.current.reduce((a, b) => a + b, 0) / latencySamplesRef.current.length
+      : 0,
+  };
+
   const value: WebSocketContextValue = {
     isConnected,
     send,
     subscribe,
     close,
+    stats,
   };
 
   return (

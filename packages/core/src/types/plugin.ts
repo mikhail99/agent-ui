@@ -1,15 +1,41 @@
 import type { ReactNode } from 'react';
+import type { QueryClient } from '@tanstack/react-query';
 import type { Agent } from './agent';
 import type { Message } from './message';
+
+/**
+ * UI state store interface (Zustand)
+ */
+export interface AgentUIStore {
+  selectedAgentId: string | null;
+  setSelectedAgent: (agentId: string | null) => void;
+  expandedAgentIds: Set<string>;
+  toggleExpandAgent: (agentId: string) => void;
+  filterStatus: Agent['status'] | 'all';
+  setFilterStatus: (status: Agent['status'] | 'all') => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+}
+
+/**
+ * Plugin event types with discriminated unions
+ */
+export type PluginEvent =
+  | { type: 'message:received'; data: Message }
+  | { type: 'message:sent'; data: Message }
+  | { type: 'agent:updated'; data: Agent }
+  | { type: 'agent:connected'; data: { agentId: string } }
+  | { type: 'agent:disconnected'; data: { agentId: string } }
+  | { type: 'custom'; name: string; data: unknown };
 
 /**
  * Plugin context passed to plugin lifecycle methods
  */
 export interface PluginContext {
-  queryClient: any; // TanStack Query client
-  store: any; // Zustand store
-  emit: (event: string, data: unknown) => void;
-  on: (event: string, handler: (data: unknown) => void) => () => void;
+  queryClient: QueryClient;
+  store: AgentUIStore;
+  emit: (event: PluginEvent) => void;
+  on: (eventType: PluginEvent['type'] | string, handler: (event: PluginEvent) => void) => () => void;
 }
 
 /**

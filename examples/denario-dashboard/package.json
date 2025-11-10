@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@agent-ui/core": "file:../../packages/core",
-    "@agent-ui/deepcode-ui": "file:../../packages/deepcode-ui",
+    "@agent-ui/deepworkflow-ui": "file:../../packages/deepworkflow-ui",
     "@tanstack/react-query": "^5.17.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"

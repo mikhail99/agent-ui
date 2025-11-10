@@ -4,11 +4,11 @@ This guide explains the newly implemented DeepCode UI package, which recreates t
 
 ## 📦 What Was Created
 
-### New Package: `@agent-ui/deepcode-ui`
+### New Package: `@agent-ui/deepworkflow-ui`
 
 A specialized UI library that extends `@agent-ui/core` with components specifically designed for paper-to-code workflows.
 
-**Location**: `/Users/mikhail/Documents/Papers/EVSSimultor/agent-ui/packages/deepcode-ui/`
+**Location**: `/Users/mikhail/Documents/Papers/EVSSimultor/agent-ui/packages/deepworkflow-ui/`
 
 ### Components Created
 
@@ -209,8 +209,8 @@ npm install
 cd packages/core
 npm run build
 
-# Build deepcode-ui
-cd ../deepcode-ui
+# Build deepworkflow-ui
+cd ../deepworkflow-ui
 npm run build
 ```
 
@@ -464,7 +464,7 @@ interface ResultsDisplayProps {
 - Core Library: `/agent-ui/packages/core/README.md`
 - Architecture: `/agent-ui/ARCHITECTURE.md`
 - Getting Started: `/agent-ui/GETTING_STARTED.md`
-- DeepCode UI: `/agent-ui/packages/deepcode-ui/README.md`
+- DeepWorkflow UI: `/agent-ui/packages/deepworkflow-ui/README.md`
 
 ## 🎉 Summary
 
